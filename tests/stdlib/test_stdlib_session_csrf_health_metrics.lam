@@ -69,11 +69,7 @@ func whoami(req: Request, res: Response) {
 
 func logout(req: Request, res: Response) {
     data: dict[str, any] = req.ctx["session"]
-    # WORKAROUND (lamc 4.14.0 bug, /tmp/lam-pkg-compiler-bugs/
-    # dict_keys_comprehension_del.lam): `for key in [k for k, _ in data]`
-    # over a dict[str, any] loses the key type; annotate the key list.
-    keys: list[str] = [k for k, _ in data]
-    for key in keys {
+    for key in [k for k, _ in data] {
         del data[key]
     }
     res.text("bye")

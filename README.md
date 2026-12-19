@@ -10,27 +10,27 @@ and is the standalone continuation of Lammergeier's original
 
 ## Requirements
 
-- `lamc` 4.0 or newer (`>=4.0, <5`), with `@lam/vulture` 3.0.0.
+- `lamc` 5.0 or newer (`>=5.0, <6`).
 - Go, used by `lamc` for compression, cryptography, networking, concurrency,
   timekeeping, and runtime callback bridges.
-- `@lam/vulture` 2.0.2. A Git dependency pinned to the 2.0.2 tag is declared
+- `@lam/vulture` 3.8.0. A Git dependency pinned to the 3.8.0 tag is declared
   in `lamlib.toml` and is installed transitively.
 
 ## Installation
 
 ### Registry
 
-Install the 2.0.2 registry release in a Lammergeier project:
+Install the 2.1.0 registry release in a Lammergeier project:
 
 ```bash
-lamc install @lam/vulture/std-plugin@2.0.6
+lamc install @lam/vulture/std-plugin@2.1.0
 ```
 
 Or declare it in the consumer's `lamlib.toml` and install the manifest:
 
 ```toml
 [dependencies]
-"@lam/vulture/std-plugin" = "2.0.2"
+"@lam/vulture/std-plugin" = "2.1.0"
 ```
 
 ```bash
@@ -42,18 +42,18 @@ lamc install
 Install the tagged Git checkout directly:
 
 ```bash
-lamc install https://github.com/thallium-solutions/lam-vulture-std-plugin.git@2.0.6
+lamc install https://github.com/thallium-solutions/lam-vulture-std-plugin.git@2.1.0
 ```
 
 A manifest may also pin the Git source explicitly:
 
 ```toml
 [dependencies]
-"@lam/vulture/std-plugin" = { git = "https://github.com/thallium-solutions/lam-vulture-std-plugin.git", ref = "2.0.6" }
+"@lam/vulture/std-plugin" = { git = "https://github.com/thallium-solutions/lam-vulture-std-plugin.git", ref = "2.1.0" }
 ```
 
 The package itself resolves `@lam/vulture` from
-`https://github.com/thallium-solutions/lam-vulture.git` at `3.0.0` (tags are plain versions, without a `v` prefix).
+`https://github.com/thallium-solutions/lam-vulture.git` at `3.8.0` (tags are plain versions, without a `v` prefix).
 
 ### Local checkout
 
@@ -71,8 +71,8 @@ replacements:
 
 ```toml
 [dependencies]
-"@lam/vulture" = "2.0.0"
-"@lam/vulture/std-plugin" = "2.0.2"
+"@lam/vulture" = "3.8.0"
+"@lam/vulture/std-plugin" = "2.1.0"
 
 [replace]
 "@lam/vulture" = { path = "../lam-vulture" }
@@ -233,7 +233,7 @@ python3 tests/run_tests.py --verbose
 lamc lib run test
 ```
 
-The runner requires `lamc >= 4.0.0`, creates an isolated temporary `extlibs`
+The runner requires `lamc >= 5.0.0`, creates an isolated temporary `extlibs`
 tree, stages the sibling `lam-vulture` checkout as `@lam/vulture`, nests this
 checkout as `@lam/vulture/std-plugin`, builds every migrated consumer-style test
 with `--no-cache`, runs it, and compares stdout with its `# expect:` directives.
